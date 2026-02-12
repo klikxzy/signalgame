@@ -1,44 +1,55 @@
 <!DOCTYPE html>
 <html>
 <head>
-<title>Night Game</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Night Game</title>
 </head>
 
 <body style="background:#0d0d0d;color:white;font-family:sans-serif;text-align:center">
 
-<h1>🌙 Night Game</h1>
+  <h1 style="margin-top:30px">🌙 Night Game</h1>
 
-<div style="margin-top:30px">
-<input id="name" placeholder="Enter name" style="padding:10px;font-size:16px">
-<button onclick="join()" style="padding:10px 20px;font-size:16px">Join Room</button>
-</div>
+  <div style="margin-top:30px">
+    <input id="name" placeholder="Enter name" style="padding:10px;font-size:16px">
+    <button onclick="join()" style="padding:10px 20px;font-size:16px">Join Room</button>
+  </div>
 
-<h3>Players:</h3>
-<div id="players"></div>
+  <h3 style="margin-top:25px">Players:</h3>
+  <div id="players" style="line-height:28px"></div>
 
-<div style="margin-top:30px">
-<input id="msg" placeholder="Type message" style="padding:10px;font-size:16px">
-<button onclick="send()" style="padding:10px 20px;font-size:16px">Send</button>
-</div>
+  <div style="margin-top:30px">
+    <input id="msg" placeholder="Type message" style="padding:10px;font-size:16px">
+    <button onclick="send()" style="padding:10px 20px;font-size:16px">Send</button>
+  </div>
 
-<div id="chat" style="margin-top:20px"></div>
+  <div id="chat" style="margin-top:20px;max-width:520px;margin-left:auto;margin-right:auto;text-align:left"></div>
 
-<script>
-let players=[]
+  <script>
+    let players = []
+    let joined = false
 
-function join(){
-let n=document.getElementById("name").value
-if(n==="") return
-players.push(n)
-document.getElementById("players").innerHTML=players.join("<br>")
-}
+    function join() {
+      if (joined) return
 
-function send(){
-let m=document.getElementById("msg").value
-if(m==="") return
-document.getElementById("chat").innerHTML+="<p>"+m+"</p>"
-}
-</script>
+      let n = document.getElementById("name").value.trim()
+      if (n === "") return
+
+      players.push(n)
+      joined = true
+
+      document.getElementById("players").innerHTML = players.join("<br>")
+      document.getElementById("chat").innerHTML += "<p><b>" + n + " joined</b></p>"
+    }
+
+    function send() {
+      let m = document.getElementById("msg").value.trim()
+      if (m === "") return
+
+      document.getElementById("chat").innerHTML += "<p>" + m + "</p>"
+      document.getElementById("msg").value = ""
+    }
+  </script>
 
 </body>
 </html>
